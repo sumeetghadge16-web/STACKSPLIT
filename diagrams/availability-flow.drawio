@@ -1,0 +1,25 @@
+<mxfile host="app.diagrams.net" modified="2026-12-16T00:00:00.000Z" agent="STACKSPLIT" version="24.0.0">
+  <diagram id="stacksplit-avail-flow" name="Feature 2 Availability Flow">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="b" value="Browser (React.js)&#xa;Selects ward, date, slot" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#1d4ed8;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="60" y="160" width="220" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="s" value="FastAPI Backend&#xa;GET /api/availability&#xa;Validates params &amp; merges status" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0fdfa;strokeColor=#0f766e;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="450" y="160" width="240" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="d" value="PostgreSQL Database&#xa;Queries tankers + non-cancelled&#xa;bookings + pricing_rules" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eef2ff;strokeColor=#4338ca;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="860" y="160" width="240" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="f1" value="1. GET /api/availability?ward_id&amp;date&amp;time_slot" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#1d4ed8;strokeWidth=2;" edge="1" parent="1" source="b" target="s">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f2" value="2. SELECT tankers &amp; booked IDs" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#4338ca;strokeWidth=2;" edge="1" parent="1" source="s" target="d">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

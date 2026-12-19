@@ -1,0 +1,19 @@
+<mxfile host="app.diagrams.net" modified="2026-12-16T00:00:00.000Z" agent="STACKSPLIT" version="24.0.0">
+  <diagram id="stacksplit-rmap" name="Responsibility Map (10 Features)">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="h1" value="Browser / Frontend (React.js)&#xa;1. Booking form UI&#xa;2. Availability display&#xa;3. Leaflet + OSM map&#xa;4. Charge breakdown UI&#xa;5. SMS status badge&#xa;6. History display&#xa;7. Conflict display&#xa;8. Booking success screen&#xa;9. Admin report UI &amp; CSV&#xa;10. Instant mobile regex UX" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#1d4ed8;strokeWidth=2;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="40" y="60" width="320" height="340" as="geometry" />
+        </mxCell>
+        <mxCell id="h2" value="Server / Backend (Python FastAPI)&#xa;1. Server validation&#xa;2. Availability query logic&#xa;3. Optional geocode proxy&#xa;4. Authoritative charge calc&#xa;5. MOCK SMS dispatch&#xa;6. Verified history API&#xa;7. SELECT FOR UPDATE &amp; 409&#xa;8. Returns 201 after commit&#xa;9. JWT RBAC daily report&#xa;10. Independent mobile regex" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0fdfa;strokeColor=#0f766e;strokeWidth=2;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="410" y="60" width="320" height="340" as="geometry" />
+        </mxCell>
+        <mxCell id="h3" value="Database (PostgreSQL)&#xa;1. Active wards table&#xa;2. tankers &amp; bookings tables&#xa;3. Ward center &amp; pin coords&#xa;4. pricing_rules table&#xa;5. notifications log table&#xa;6. bookings &amp; residents tables&#xa;7. Partial unique index &amp; ACID&#xa;8. Durable transaction commit&#xa;9. Indexed report records&#xa;10. CHECK constraint mobile" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eef2ff;strokeColor=#4338ca;strokeWidth=2;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="780" y="60" width="320" height="340" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

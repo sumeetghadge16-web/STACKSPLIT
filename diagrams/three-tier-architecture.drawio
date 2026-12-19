@@ -1,0 +1,37 @@
+<mxfile host="app.diagrams.net" modified="2026-12-16T00:00:00.000Z" agent="STACKSPLIT" version="24.0.0">
+  <diagram id="stacksplit-3tier" name="Three-Tier Architecture">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t1" value="TIER 1: Presentation Layer (React.js + Vite + Leaflet)&#xa;- Booking Form &amp; Mobile Validation&#xa;- Availability View &amp; Map Display&#xa;- Charge Preview &amp; History UI&#xa;- Admin Dashboard" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#1d4ed8;strokeWidth=2;fontSize=12;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="40" y="100" width="280" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="t2" value="TIER 2: Application Layer (Python FastAPI)&#xa;- REST API &amp; Pydantic Validation&#xa;- Availability Logic &amp; Server Pricing&#xa;- Double-Booking Transaction Lock&#xa;- JWT Admin &amp; Resident RBAC&#xa;- MOCK SMS Service &amp; Daily Reports" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0fdfa;strokeColor=#0f766e;strokeWidth=2;fontSize=12;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="440" y="100" width="280" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="t3" value="TIER 3: Data Layer (PostgreSQL 16+)&#xa;- wards, tankers, residents&#xa;- pricing_rules, bookings&#xa;- notifications, users&#xa;- Partial Unique Index&#xa;- ACID Transactions" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eef2ff;strokeColor=#4338ca;strokeWidth=2;fontSize=12;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="840" y="100" width="280" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="ext1" value="External Map Service (OpenStreetMap &amp; Nominatim)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0f9ff;strokeColor=#0369a1;strokeWidth=2;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="420" width="320" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="ext2" value="External SMS Notification Gateway (MOCK Mode in Dev)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fffbeb;strokeColor=#b45309;strokeWidth=2;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="740" y="420" width="340" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="HTTP/JSON (ward, date, slot, mobile, JWT)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1d4ed8;strokeWidth=2;" edge="1" parent="1" source="t1" target="t2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="SQL / ORM (SELECT FOR UPDATE, INSERT)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4338ca;strokeWidth=2;" edge="1" parent="1" source="t2" target="t3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="Map Tiles &amp; Coordinates" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0369a1;strokeWidth=2;" edge="1" parent="1" source="t1" target="ext1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="Booking Ref + Mobile -&gt; SIMULATED_SENT" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#b45309;strokeWidth=2;" edge="1" parent="1" source="t2" target="ext2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
